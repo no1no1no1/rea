@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="icon" href="data:," />
+    <title>DJOS · YouTube Mixer</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./mixer.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <h1>DJOS <span>YouTube Mixer</span></h1>
+      <div class="controller">
+        <button id="connect" type="button" disabled>Connect DDJ‑200</button>
+        <span id="midi-status" role="status">MIDI disconnected</span>
+      </div>
+    </header>
+    <main>
+      <p id="startup" role="status"></p>
+      <section class="mix" aria-label="Mixer">
+        <div id="deck-a"></div>
+        <label class="crossfader" for="crossfader">
+          <span>Crossfader</span>
+          <span class="crossfader-track"
+            ><b>A</b
+            ><input
+              id="crossfader"
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+            /><b>B</b></span
+          >
+        </label>
+        <div id="deck-b"></div>
+      </section>
+      <details class="settings">
+        <summary>YouTube search settings</summary>
+        <label
+          >Data API key
+          <input
+            id="api-key"
+            type="password"
+            autocomplete="off"
+            spellcheck="false"
+        /></label>
+        <p>
+          Used for this session’s search requests. YouTube links work without a
+          key.
+        </p>
+      </details>
+    </main>
+    <template id="deck-template">
+      <article class="deck">
+        <h2></h2>
+        <div class="screen">
+          <div class="video"></div>
+          <p class="empty">Load a YouTube video</p>
+        </div>
+        <div class="track">
+          <strong class="track-title">No video loaded</strong
+          ><span class="time">0:00</span>
+        </div>
+        <div class="transport">
+          <button type="button" data-action="play" disabled>Play</button>
+          <button type="button" data-action="cue" disabled>Cue</button>
+          <button type="button" data-action="setCue" disabled>Set cue</button>
+          <button type="button" data-action="intro" disabled>Intro</button>
+          <button type="button" data-action="outro" disabled>Outro</button>
+        </div>
+        <label class="level"
+          >Volume
+          <input class="volume" type="range" min="0" max="100" value="100"
+        /></label>
+        <p class="player-status" role="status"></p>
+        <section class="library" aria-label="YouTube library">
+          <form>
+            <label
+              >YouTube library
+              <input
+                class="query"
+                type="search"
+                required
+                placeholder="Search or paste a video URL"
+                maxlength="300"
+            /></label>
+            <button class="submit" type="submit">Go</button>
+          </form>
+          <p class="search-status" role="status"></p>
+          <ol class="results"></ol>
+          <button class="next" type="button" hidden>Next results</button>
+        </section>
+      </article>
+    </template>
+  </body>
+</html>

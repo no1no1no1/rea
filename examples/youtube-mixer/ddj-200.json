@@ -1,0 +1,21 @@
+{
+  "deviceName": "DDJ-200",
+  "decks": [
+    { "channel": 0, "padChannel": 7, "clearPadChannel": 8 },
+    { "channel": 1, "padChannel": 9, "clearPadChannel": 10 }
+  ],
+  "notes": {
+    "11": "play",
+    "12": "cue",
+    "63": "shift",
+    "71": "loadResult",
+    "72": "setCue",
+    "84": "intro",
+    "104": "outro"
+  },
+  "jog": [33, 34, 35],
+  "browseJog": 41,
+  "level": { "msb": 19, "lsb": 51 },
+  "tempo": { "msb": 0, "lsb": 32 },
+  "crossfader": { "channel": 6, "msb": 31, "lsb": 63 }
+}
