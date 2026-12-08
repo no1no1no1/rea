@@ -26,7 +26,10 @@ player.loadVideoById({
 
 ## Pioneer DDJ‑200
 
-Connect a USB data cable, click **Connect DDJ‑200**, and allow MIDI access. If Chrome blocks programmatic play, press the embedded player’s Play button for that deck. Web MIDI availability depends on your browser and site permissions.
+- **USB.** Connect the DDJ‑200 to the Mac with a USB data cable.
+- **Bluetooth MIDI on macOS.** Power the DDJ‑200 over USB from a 5 V supply rated for at least 500 mA. Open **Audio MIDI Setup → Window → Show MIDI Studio → Configure Bluetooth**, select **DDJ‑200**, then click **Connect**. [AlphaTheta connection guide](https://pioneer-support.zendesk.com/hc/en-us/articles/26272673746969-How-do-I-connect-to-DDJ-200) · [Apple Bluetooth MIDI guide](https://support.apple.com/guide/audio-midi-setup/set-up-bluetooth-midi-devices-ams33f013765/mac)
+
+Click **Connect DDJ‑200** in the mixer and allow MIDI access. Both connections use the same mapping. If Chrome blocks programmatic play, press the embedded player’s Play button for that deck.
 
 | DDJ‑200 control                       | Action                                               |
 | ------------------------------------- | ---------------------------------------------------- |
@@ -43,4 +46,4 @@ Connect a USB data cable, click **Connect DDJ‑200**, and allow MIDI access. If
 
 ## Verify
 
-Run `node --test examples/youtube-mixer/mixer.test.mjs` from the root to check URL handling, preview boundaries and the MIDI mapping. To verify hardware, cue a different video on each deck and exercise both transports, both preview buttons, result selection, pads and faders over USB.
+Run `node --test examples/youtube-mixer/mixer.test.mjs` from the root to check URL handling, preview boundaries and the MIDI mapping. To verify hardware, cue a different video on each deck and exercise both transports, both preview buttons, result selection, pads and faders over USB or Bluetooth MIDI.

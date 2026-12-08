@@ -67,14 +67,15 @@ try {
   function bindInput() {
     const next = [...access.inputs.values()].find(
       (port) =>
-        port.state === "connected" && port.name?.includes(map.deviceName),
+        port.state === "connected" &&
+        port.name?.toLowerCase().includes(map.deviceName.toLowerCase()),
     );
     if (next === input && next) return;
     if (input) input.onmidimessage = null;
     input = next;
     midiStatus.textContent = input
       ? input.name + " connected"
-      : "DDJ‑200 not found. Check the USB data cable.";
+      : "DDJ‑200 not found. Connect USB or pair Bluetooth MIDI.";
     if (!input) return;
     const decode = createMidiDecoder(map);
     input.onmidimessage = ({ data }) => {
